@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymPlanner - Tu Gestor de Rutinas</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Estilos adicionales para las nuevas secciones de bienvenida */
+        .beneficios-container {
+            margin: 3rem 0;
+            text-align: center;
+        }
+        
+        .beneficios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .beneficio-card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .beneficio-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .beneficio-icono {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .beneficio-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .consejos-container {
+            background: linear-gradient(135deg, var(--primary) 0%, #4a6fa5 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+        }
+        
+        .consejos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .consejo-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .consejo-card h4 {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .estadisticas-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .estadistica-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 10px;
+            background: var(--card);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .estadistica-valor {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .testimonios-container {
+            margin: 3rem 0;
+        }
+        
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .testimonio-card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .testimonio-texto {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonio-autor {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .testimonio-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .cta-container {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--light-bg);
+            border-radius: 15px;
+            margin: 3rem 0;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Estilos para calculadora de calorías mejorada */
+        .calculadora-avanzada {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .calculadora-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .formulario-container {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .input-moderno, .select-moderno {
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: var(--background);
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .input-moderno:focus, .select-moderno:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-help {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        .btn-calcular {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), #5a67d8);
+            color: white;
+            border: none;
+            padding: 1.25rem 2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn-calcular:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Resultados mejorados */
+        .resultado-container {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary);
+        }
+
+        .resultado-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .calorias-principales {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .caloria-principal {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--light-bg);
+            border-radius: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .caloria-valor-grande {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .macros-detalladas {
+            margin: 2rem 0;
+        }
+
+        .macros-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .macro-detalle {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid;
+        }
+
+        .macro-detalle.proteina {
+            border-left-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.05);
+        }
+
+        .macro-detalle.carbohidratos {
+            border-left-color: #f39c12;
+            background: rgba(243, 156, 18, 0.05);
+        }
+
+        .macro-detalle.grasas {
+            border-left-color: #3498db;
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .macro-nombre {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .macro-cantidad {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .macro-calorias {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .recomendaciones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .recomendacion-card {
+            background: var(--light-bg);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .info-adicional {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .info-card h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .calculadora-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calorias-principales {
+                grid-template-columns: 1fr;
+            }
+            
+            .macros-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">💪</span>
+                <h1>GymPlanner</h1>
+            </div>
+            <nav>
+                <button id="btnInicio" class="nav-btn active">Inicio</button>
+                <button id="btnMisRutinas" class="nav-btn">Mis Rutinas</button>
+                <button id="btnRutinasPredefinidas" class="nav-btn">Nuevas Rutinas</button>
+                <button id="btnProgreso" class="nav-btn">Progreso</button>
+                <button id="btnCalculadora" class="nav-btn">Calculadora IMC</button>
+                <button id="btnCalculadoraCalorias" class="nav-btn">Calorías</button>
+                <button id="btnNutricion" class="nav-btn">Nutrición</button>
+            </nav>
+            <div class="user-actions">
+                <button id="themeToggle" class="theme-toggle">☀️</button>
+                <div id="userInfo" class="user-info">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Sección Bienvenida - MODIFICADA -->
+        <section id="seccionBienvenida" class="seccion-activa">
+            <div class="bienvenida-container">
+                <div class="bienvenida-header">
+                    <h1>¡Transforma tu Cuerpo con GymPlanner! 💪</h1>
+                    <p class="bienvenida-subtitulo">La aplicación todo-en-uno que te ayuda a planificar, ejecutar y seguir tu progreso fitness</p>
+                </div>
+                
+                <!-- Nueva sección: Beneficios -->
+                <div class="beneficios-container">
+                    <h2>¿Por qué elegir GymPlanner?</h2>
+                    <div class="beneficios-grid">
+                        <div class="beneficio-card">
+                            <div class="beneficio-icono">🎯</div>
+                            <h3>Planificación Personalizada</h3>
+                            <p>Crea rutinas adaptadas a tu nivel, objetivos y disponibilidad. Sin complicaciones.</p>
+                        </div>
+                        <div class="beneficio-card">
+                            <div class="beneficio-icono">📈</div>
+                            <h3>Seguimiento de Progreso</h3>
+                            <p>Registra tus mediciones, pesos y observaciones para ver tu evolución real.</p>
+                        </div>
+                        <div class="beneficio-card">
+                            <div class="beneficio-icono">🍎</div>
+                            <h3>Guía Nutricional</h3>
+                            <p>Accede a recomendaciones alimenticias que complementan tu entrenamiento.</p>
+                        </div>
+                        <div class="beneficio-card">
+                            <div class="beneficio-icono">⏱️</div>
+                            <h3>Ahorra Tiempo</h3>
+                            <p>Evita la planificación manual y enfócate en lo importante: tu entrenamiento.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Nueva sección: Consejos prácticos -->
+                <div class="consejos-container">
+                    <h2>Consejos Prácticos para Empezar</h2>
+                    <div class="consejos-grid">
+                        <div class="consejo-card">
+                            <h4>🎯 <span>Establece Metas Realistas</span></h4>
+                            <p>Define objetivos específicos, medibles y alcanzables. Por ejemplo: "Perder 2 kg en un mes" en lugar de "Perder peso".</p>
+                        </div>
+                        <div class="consejo-card">
+                            <h4>📅 <span>La Constancia es Clave</span></h4>
+                            <p>Es mejor entrenar 3 veces por semana de forma constante que 5 veces una semana y ninguna la siguiente.</p>
+                        </div>
+                        <div class="consejo-card">
+                            <h4>🥗 <span>Nutrición + Ejercicio</span></h4>
+                            <p>El 70% de tus resultados viene de la alimentación. Combina ambos para maximizar tu progreso.</p>
+                        </div>
+                        <div class="consejo-card">
+                            <h4>💤 <span>Descanso de Calidad</span></h4>
+                            <p>Tu cuerpo se repara y crece durante el descanso. Intenta dormir 7-9 horas cada noche.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Nueva sección: Estadísticas motivacionales -->
+                <div class="estadisticas-container">
+                    <div class="estadistica-card">
+                        <div class="estadistica-valor">89%</div>
+                        <p>de usuarios reportan mayor consistencia en sus entrenamientos</p>
+                    </div>
+                    <div class="estadistica-card">
+                        <div class="estadistica-valor">+2.3kg</div>
+                        <p>de músculo en promedio después de 3 meses con planificación</p>
+                    </div>
+                    <div class="estadistica-card">
+                        <div class="estadistica-valor">71%</div>
+                        <p>mejora en la adherencia al ejercicio con seguimiento regular</p>
+                    </div>
+                    <div class="estadistica-card">
+                        <div class="estadistica-valor">4.8/5</div>
+                        <p>calificación promedio de nuestros usuarios satisfechos</p>
+                    </div>
+                </div>
+                
+                <!-- Sección original de características (mantenida) -->
+                <div class="bienvenida-grid">
+                    <div class="bienvenida-card">
+                        <div class="bienvenida-icono">📋</div>
+                        <h3>Mis Rutinas</h3>
+                        <p>Gestiona y visualiza todas las rutinas que has asignado a tu perfil de entrenamiento.</p>
+                    </div>
+                    
+                    <div class="bienvenida-card">
+                        <div class="bienvenida-icono">🏋️</div>
+                        <h3>Rutinas Profesionales</h3>
+                        <p>Selecciona entre rutinas diseñadas por expertos para principiantes, intermedios y avanzados.</p>
+                    </div>
+                    
+                    <div class="bienvenida-card">
+                        <div class="bienvenida-icono">🧮</div>
+                        <h3>Calculadora IMC</h3>
+                        <p>Calcula tu índice de masa corporal y obtén recomendaciones personalizadas para tu salud.</p>
+                    </div>
+                    
+                    <div class="bienvenida-card">
+                        <div class="bienvenida-icono">🥗</div>
+                        <h3>Guía de Nutrición</h3>
+                        <p>Accede a recomendaciones nutricionales básicas para complementar tu entrenamiento.</p>
+                    </div>
+                </div>
+                
+                <!-- Nueva sección: Testimonios -->
+                <div class="testimonios-container">
+                    <h2>Historias de Éxito</h2>
+                    <div class="testimonios-grid">
+                        <div class="testimonio-card">
+                            <div class="testimonio-texto">
+                                "En solo 4 meses logré la transformación que buscaba hace años. GymPlanner me ayudó a mantener la constancia y ver mi progreso real."
+                            </div>
+                            <div class="testimonio-autor">
+                                <div class="testimonio-avatar">M</div>
+                                <div>
+                                    <strong>María González</strong>
+                                    <div>Perdió 8 kg y ganó masa muscular</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonio-card">
+                            <div class="testimonio-texto">
+                                "Como principiante, no sabía por dónde empezar. Las rutinas predefinidas me guiaron perfectamente y en 3 meses ya notaba cambios significativos."
+                            </div>
+                            <div class="testimonio-autor">
+                                <div class="testimonio-avatar">C</div>
+                                <div>
+                                    <strong>Carlos Ruiz</strong>
+                                    <div>Principiante → Intermedio en 6 meses</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonio-card">
+                            <div class="testimonio-texto">
+                                "El seguimiento de progreso fue un cambio radical. Poder ver mis avances me motivó a no abandonar. ¡Llevo 1 año sin saltarme un entrenamiento!"
+                            </div>
+                            <div class="testimonio-autor">
+                                <div class="testimonio-avatar">A</div>
+                                <div>
+                                    <strong>Ana Torres</strong>
+                                    <div>Mantenimiento exitoso por 12 meses</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Nueva sección: Llamada a la acción mejorada -->
+                <div class="cta-container">
+                    <h2>¡Comienza Tu Transformación Hoy!</h2>
+                    <p>Miles de personas ya han logrado sus objetivos fitness con GymPlanner. ¿Qué estás esperando?</p>
+                    <div class="cta-buttons">
+                        <button class="btn-primary" onclick="mostrarSeccion('misRutinas')">
+                            Comenzar Mis Rutinas
+                        </button>
+                        <button class="btn-secondary" onclick="mostrarSeccion('rutinasPredefinidas')">
+                            Explorar Rutinas Predefinidas
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Mis Rutinas - MANTENIDA COMO ESTABA -->
+        <section id="seccionMisRutinas" class="seccion-oculta">
+            <div class="section-header">
+                <h2>📋 Mis Rutinas Asignadas</h2>
+                <p>Gestiona las rutinas que has seleccionado para tu entrenamiento</p>
+            </div>
+            
+            <div id="listaMisRutinas" class="rutinas-grid">
+                <!-- Aquí se cargarán las rutinas del usuario -->
+            </div>
+            
+            <div id="sinMisRutinas" class="sin-contenido" style="display: none;">
+                <div class="empty-state">
+                    <div class="empty-icon">📝</div>
+                    <h3>No tienes rutinas asignadas</h3>
+                    <p>Comienza seleccionando una rutina predefinida que se adapte a tu nivel y objetivos.</p>
+                    <div class="empty-actions">
+                        <button class="btn-primary" onclick="mostrarSeccion('rutinasPredefinidas')">
+                            Explorar Rutinas
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Rutinas Predefinidas - MANTENIDA COMO ESTABA -->
+        <section id="seccionRutinasPredefinidas" class="seccion-oculta">
+            <div class="section-header">
+                <h2>💪 Rutinas de Entrenamiento</h2>
+                <p>Selecciona tu nivel y encuentra la rutina perfecta para ti</p>
+            </div>
+            
+            <div class="niveles-container">
+                <div class="nivel-card" data-nivel="PRINCIPIANTE">
+                    <div class="nivel-icono">🚀</div>
+                    <h3>Principiante</h3>
+                    <p>Ideal si tienes menos de 6 meses de experiencia en el gym</p>
+                    <ul>
+                        <li>Enfoque en técnica correcta</li>
+                        <li>Ejercicios básicos y fundamentales</li>
+                        <li>Adaptación progresiva al entrenamiento</li>
+                        <li>3-4 días por semana recomendados</li>
+                    </ul>
+                    <button class="btn-primary" onclick="filtrarPorNivel('PRINCIPIANTE')">
+                        Ver Rutinas Principiante
+                    </button>
+                </div>
+                
+                <div class="nivel-card" data-nivel="INTERMEDIO">
+                    <div class="nivel-icono">⚡</div>
+                    <h3>Intermedio</h3>
+                    <p>Perfecto si llevas 6 meses a 2 años entrenando</p>
+                    <ul>
+                        <li>Mayor volumen e intensidad</li>
+                        <li>División por grupos musculares</li>
+                        <li>Progresión en cargas y técnicas</li>
+                        <li>4-5 días por semana recomendados</li>
+                    </ul>
+                    <button class="btn-primary" onclick="filtrarPorNivel('INTERMEDIO')">
+                        Ver Rutinas Intermedio
+                    </button>
+                </div>
+                
+                <div class="nivel-card" data-nivel="AVANZADO">
+                    <div class="nivel-icono">🔥</div>
+                    <h3>Avanzado</h3>
+                    <p>Para atletas con más de 2 años de experiencia constante</p>
+                    <ul>
+                        <li>Alta intensidad y volumen</li>
+                        <li>Técnicas avanzadas de entrenamiento</li>
+                        <li>Especialización muscular</li>
+                        <li>5-6 días por semana recomendados</li>
+                    </ul>
+                    <button class="btn-primary" onclick="filtrarPorNivel('AVANZADO')">
+                        Ver Rutinas Avanzado
+                    </button>
+                </div>
+            </div>
+            
+            <div id="rutinasFiltradas" class="rutinas-container" style="display: none;">
+                <div class="filtros-header">
+                    <h3 id="tituloNivelActual">Rutinas para <span id="nivelSeleccionado"></span></h3>
+                    <button class="btn-secondary" onclick="mostrarSelectorNiveles()">
+                        ← Cambiar Nivel
+                    </button>
+                </div>
+                
+                <div id="listaRutinasPredefinidas" class="rutinas-grid">
+                    <!-- Aquí se cargarán las rutinas predefinidas filtradas -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Progreso - MANTENIDA COMO ESTABA -->
+        <section id="seccionProgreso" class="seccion-oculta">
+            <div class="section-header">
+                <h2>📊 Mi Progreso</h2>
+                <p>Registra y visualiza tu evolución fitness</p>
+            </div>
+            
+            <div class="formulario" style="margin-bottom: 2rem;">
+                <h3>➕ Registrar Nuevo Progreso</h3>
+                <form id="formProgreso">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fechaProgreso">Fecha</label>
+                            <input type="date" id="fechaProgreso" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pesoProgreso">Peso (kg)</label>
+                            <input type="number" id="pesoProgreso" step="0.1" placeholder="70.5">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="alturaProgreso">Altura (m)</label>
+                            <input type="number" id="alturaProgreso" step="0.01" placeholder="1.75">
+                        </div>
+                        <div class="form-group">
+                            <label for="grasaProgreso">% Grasa Corporal</label>
+                            <input type="number" id="grasaProgreso" step="0.1" placeholder="15.5">
+                        </div>
+                    </div>
+                    
+                    <h4>Medidas Corporales (cm)</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pechoProgreso">Pecho</label>
+                            <input type="number" id="pechoProgreso" step="0.1" placeholder="95.0">
+                        </div>
+                        <div class="form-group">
+                            <label for="cinturaProgreso">Cintura</label>
+                            <input type="number" id="cinturaProgreso" step="0.1" placeholder="80.0">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="caderaProgreso">Cadera</label>
+                            <input type="number" id="caderaProgreso" step="0.1" placeholder="95.0">
+                        </div>
+                        <div class="form-group">
+                            <label for="brazoProgreso">Brazo Promedio</label>
+                            <input type="number" id="brazoProgreso" step="0.1" placeholder="35.0">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="observacionesProgreso">Observaciones</label>
+                        <textarea id="observacionesProgreso" placeholder="Cómo te sientes, cambios notables..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">💾 Guardar Progreso</button>
+                </form>
+            </div>
+            
+            <div id="listaProgreso">
+                <!-- Aquí se cargará el historial de progreso -->
+            </div>
+            
+            <div id="sinProgreso" class="sin-contenido" style="display: none;">
+                <div class="empty-state">
+                    <div class="empty-icon">📈</div>
+                    <h3>No hay registros de progreso</h3>
+                    <p>Comienza registrando tus primeras mediciones para ver tu evolución.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Calculadora IMC - MANTENIDA COMO ESTABA -->
+        <section id="seccionCalculadora" class="seccion-oculta">
+            <div class="section-header">
+                <h2>🧮 Calculadora de IMC</h2>
+                <p>Calcula tu Índice de Masa Corporal y obtén recomendaciones personalizadas</p>
+            </div>
+            
+            <div class="formulario">
+                <div class="form-group">
+                    <label for="peso">Peso (kg)</label>
+                    <input type="number" id="peso" step="0.1" placeholder="Ej: 70.5" min="30" max="300">
+                </div>
+                
+                <div class="form-group">
+                    <label for="altura">Altura (metros)</label>
+                    <input type="number" id="altura" step="0.01" placeholder="Ej: 1.75" min="1.00" max="2.50">
+                </div>
+                
+                <button id="btnCalcularIMC" class="btn-primary">Calcular IMC</button>
+                
+                <div id="resultadoIMC" style="display: none; margin-top: 2rem; padding: 1.5rem; background: var(--card); border-radius: 10px; border: 1px solid var(--border);">
+                    <h3>📊 Resultado de tu IMC</h3>
+                    <p id="textoIMC" style="font-size: 1.2rem; font-weight: bold; margin: 1rem 0;"></p>
+                    <p id="categoriaIMC" style="font-size: 1.1rem; margin: 0.5rem 0;"></p>
+                    <p id="recomendacionIMC" style="margin: 1rem 0 0 0; padding-top: 1rem; border-top: 1px solid var(--border);"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Nutrición - MANTENIDA COMO ESTABA -->
+        <section id="seccionNutricion" class="seccion-oculta">
+            <div class="section-header">
+                <h2>🥗 Guía de Nutrición Básica</h2>
+                <p>Recomendaciones generales para complementar tu entrenamiento</p>
+            </div>
+            
+            <div class="nutricion-container">
+                <div class="nutricion-grid">
+                    <div class="nutricion-card">
+                        <h3>🍗 Proteínas</h3>
+                        <p><strong>Función:</strong> Reparación y crecimiento muscular</p>
+                        <p><strong>Fuentes:</strong> Pollo, pescado, huevos, legumbres, quinoa, tofu</p>
+                        <p><strong>Recomendación:</strong> 1.6-2.2g por kg de peso corporal al día</p>
+                    </div>
+                    
+                    <div class="nutricion-card">
+                        <h3>🍚 Carbohidratos</h3>
+                        <p><strong>Función:</strong> Energía para entrenamientos y recuperación</p>
+                        <p><strong>Fuentes:</strong> Arroz integral, avena, batata, quinoa, frutas</p>
+                        <p><strong>Recomendación:</strong> 3-5g por kg de peso corporal al día</p>
+                    </div>
+                    
+                    <div class="nutricion-card">
+                        <h3>🥑 Grasas Saludables</h3>
+                        <p><strong>Función:</strong> Hormonas y absorción de vitaminas</p>
+                        <p><strong>Fuentes:</strong> Aguacate, nueces, aceite de oliva, pescado azul</p>
+                        <p><strong>Recomendación:</strong> 0.8-1g por kg de peso corporal al día</p>
+                    </div>
+                    
+                    <div class="nutricion-card">
+                        <h3>💧 Hidratación</h3>
+                        <p><strong>Importante:</strong> 2-3 litros de agua diarios</p>
+                        <p><strong>Durante ejercicio:</strong> 500ml por hora de entrenamiento</p>
+                        <p><strong>Señales:</strong> Orina clara = buena hidratación</p>
+                    </div>
+                </div>
+                
+                <div class="nutricion-tips">
+                    <h3>💡 Consejos Prácticos para tu Nutrición</h3>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <h4>⏰ Timing Alimenticio</h4>
+                            <p>Come 1-2 horas antes del entrenamiento y dentro de los 30-60 minutos posteriores para óptima recuperación.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4>📊 Control de Porciones</h4>
+                            <p>Usa tu mano como guía: proteína (palma), carbohidratos (puño), grasas (pulgar), verduras (dos manos).</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4>🥦 Alimentos Enteros</h4>
+                            <p>Prioriza alimentos naturales sobre procesados. Más vegetales, frutas y granos integrales.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4>📝 Planificación</h4>
+                            <p>Prepara tus comidas con anticipación. Te ayudará a mantener la consistencia en tu alimentación.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nutricion-actions">
+                    <button class="btn-primary" onclick="mostrarSeccion('rutinasPredefinidas')">
+                        Ver Rutinas de Entrenamiento
+                    </button>
+                    <button class="btn-secondary" onclick="mostrarSeccion('calculadora')">
+                        Calcular mi IMC
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUEVA SECCIÓN: Calculadora de Calorías MEJORADA -->
+        <section id="seccionCalculadoraCalorias" class="seccion-oculta">
+            <div class="section-header">
+                <h2>🔥 Calculadora de Calorías Inteligente</h2>
+                <p>Descubre tu plan nutricional personalizado según tus objetivos</p>
+            </div>
+            
+            <div class="calculadora-avanzada">
+                <div class="calculadora-grid">
+                    <!-- Formulario -->
+                    <div class="formulario-container">
+                        <div class="form-header">
+                            <h3>📊 Tus Datos</h3>
+                            <p>Completa tu información para un cálculo preciso</p>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="edadUsuario">🎂 Edad</label>
+                                <input type="number" id="edadUsuario" min="15" max="80" placeholder="25" class="input-moderno">
+                                <span class="input-help">años</span>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="pesoUsuario">⚖️ Peso Actual</label>
+                                <input type="number" id="pesoUsuario" step="0.1" placeholder="70.5" class="input-moderno">
+                                <span class="input-help">kg</span>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="alturaUsuario">📏 Altura</label>
+                                <input type="number" id="alturaUsuario" placeholder="175" class="input-moderno">
+                                <span class="input-help">cm</span>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="generoUsuario">👤 Género</label>
+                                <select id="generoUsuario" class="select-moderno">
+                                    <option value="male">Hombre</option>
+                                    <option value="female">Mujer</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group full-width">
+                                <label for="objetivoUsuario">🎯 Tu Objetivo</label>
+                                <select id="objetivoUsuario" class="select-moderno">
+                                    <option value="perder">💪 Pérdida de Grasa</option>
+                                    <option value="mantener">⚖️ Mantenimiento</option>
+                                    <option value="ganar">🏋️ Aumento Muscular</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group full-width">
+                                <label for="nivelActividad">🚀 Nivel de Actividad</label>
+                                <select id="nivelActividad" class="select-moderno">
+                                    <option value="1.2">🛋️ Sedentario (oficina, poco ejercicio)</option>
+                                    <option value="1.375">🚶‍♂️ Ligero (ejercicio 1-3 días/semana)</option>
+                                    <option value="1.55" selected>💪 Moderado (ejercicio 3-5 días/semana)</option>
+                                    <option value="1.725">🏃‍♂️ Activo (ejercicio 6-7 días/semana)</option>
+                                    <option value="1.9">🔥 Muy activo (atleta, trabajo físico)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button onclick="calcularCalorias()" class="btn-calcular">
+                            🎯 Calcular Mi Plan Nutricional
+                        </button>
+                    </div>
+                    
+                    <!-- Resultado -->
+                    <div id="resultadoCalorias" class="resultado-container" style="display: none;">
+                        <!-- Se llena dinámicamente -->
+                    </div>
+                </div>
+                
+                <!-- Información adicional -->
+                <div class="info-adicional">
+                    <div class="info-card">
+                        <h4>💡 ¿Cómo funciona?</h4>
+                        <p>Usamos la fórmula Mifflin-St Jeor, considerada la más precisa para calcular tu metabolismo basal y ajustarlo según tu nivel de actividad y objetivos.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>⚖️ Balance Energético</h4>
+                        <p>• <strong>Déficit:</strong> -500 kcal/día para perder ~0.5kg/semana</p>
+                        <p>• <strong>Mantenimiento:</strong> Mismas calorías que gastas</p>
+                        <p>• <strong>Superávit:</strong> +300 kcal/día para ganar masa muscular</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/rutinas-predefinidas.js"></script>
+    <script src="js/calculadora.js"></script>
+    <script src="js/progreso.js"></script>
+    <!-- NUEVOS SCRIPTS -->
+    <script src="config/api-config.js"></script>
+    <script src="js/apis.js"></script>
+    <script src="js/apis-ui.js"></script>
+</body>
+</html>

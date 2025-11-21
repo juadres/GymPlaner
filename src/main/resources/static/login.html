@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymPlanner - Iniciar Sesión</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="modo-oscuro">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <span class="logo-icon">💪</span>
+                    <h1>GymPlanner</h1>
+                </div>
+                <p>Tu gestor de rutinas y vida saludable</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Iniciar Sesión</button>
+                <button class="auth-tab" data-tab="registro">Registrarse</button>
+            </div>
+            
+            <!-- Formulario Login -->
+            <form id="formLogin" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required placeholder="tu@email.com">
+                    <div class="error-message"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                    <div class="error-message"></div>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-full">Iniciar Sesión</button>
+                
+                <div class="auth-footer">
+                    <p>¿No tienes cuenta? <a href="#" class="auth-link" data-tab="registro">Regístrate aquí</a></p>
+                </div>
+            </form>
+            
+            <!-- Formulario Registro -->
+            <form id="formRegistro" class="auth-form">
+                <div class="form-group">
+                    <label for="regNombre">Nombre Completo</label>
+                    <input type="text" id="regNombre" required placeholder="Tu nombre completo">
+                    <div class="error-message"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required placeholder="tu@email.com">
+                    <div class="error-message"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" id="regPassword" required placeholder="Mínimo 6 caracteres">
+                    <div class="error-message"></div>
+                    <!-- Indicador de fortaleza de contraseña -->
+                    <div class="password-strength">
+                        <span id="passwordStrengthText">Fortaleza: </span>
+                        <div class="strength-bar">
+                            <div id="passwordStrengthBar" class="strength-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirmar Contraseña</label>
+                    <input type="password" id="regConfirmPassword" required placeholder="Repite tu contraseña">
+                    <div class="error-message"></div>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-full">Crear Cuenta</button>
+                
+                <div class="auth-footer">
+                    <p>¿Ya tienes cuenta? <a href="#" class="auth-link" data-tab="login">Inicia sesión aquí</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
